@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Engine</title>
+  <style>
+    :root {
+      --bg: #f7f6f3; --surface: #ffffff; --surface-2: #f1efe8;
+      --text: #1f1e1c; --muted: #6b6a64; --border: rgba(0,0,0,.10);
+      --accent: #534ab7; --accent-soft: #eeedfe;
+      --high-bg: #eaf3de; --high-tx: #27500a;
+      --mid-bg: #faeeda; --mid-tx: #633806;
+      --low-bg: #f1efe8; --low-tx: #444441;
+      --ok: #0f6e56; --warn: #854f0b; --err: #a32d2d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1916; --surface: #232220; --surface-2: #2c2b27;
+        --text: #ededea; --muted: #9b9a92; --border: rgba(255,255,255,.12);
+        --accent: #afa9ec; --accent-soft: #2a2748;
+        --high-bg: #1d3a0c; --high-tx: #c0dd97;
+        --mid-bg: #3a2a0c; --mid-tx: #fac775;
+        --low-bg: #2c2b27; --low-tx: #b4b2a9;
+        --ok: #5dcaa5; --warn: #ef9f27; --err: #f09595;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5; -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 5; background: var(--surface);
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+    }
+    .head-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 960px; margin: 0 auto; }
+    .head-row h1 { font-size: 18px; font-weight: 600; margin: 0; }
+    .head-row .date { color: var(--muted); font-size: 14px; }
+    .spacer { flex: 1 1 auto; }
+    main { max-width: 960px; margin: 0 auto; padding: 18px; }
+    section { margin-bottom: 26px; }
+    .sec-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; }
+    .sec-head h2 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: .01em; }
+    .count { color: var(--muted); font-size: 13px; }
+    .chip { display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 500; background: var(--surface-2); color: var(--muted); }
+    .chip.ok { background: var(--high-bg); color: var(--high-tx); }
+    .chip.warn { background: var(--mid-bg); color: var(--mid-tx); }
+    .chip.err { background: rgba(163,45,45,.12); color: var(--err); }
+    .chip.accent { background: var(--accent-soft); color: var(--accent); }
+    .chip.fresh { background: var(--high-bg); color: var(--high-tx); }
+
+    .sec-head .spacer { flex: 1 1 auto; }
+    .sort-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+      overflow: hidden; font-size: 12.5px; }
+    .sort-toggle a { padding: 3px 11px; color: var(--muted); text-decoration: none; }
+    .sort-toggle a.on { background: var(--accent); color: #fff; }
+    .hint { color: var(--muted); font-size: 12.5px; margin: -4px 0 10px; }
+
+    .cards { display: flex; flex-direction: column; gap: 8px; }
+    .job {
+      display: flex; align-items: center; gap: 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .score { flex: 0 0 auto; min-width: 50px; text-align: center; border-radius: 10px;
+      padding: 8px 6px; font-weight: 600; font-size: 17px; line-height: 1; }
+    .score small { display: block; font-size: 9px; font-weight: 500; opacity: .7;
+      letter-spacing: .08em; margin-top: 3px; }
+    .score.high { background: var(--high-bg); color: var(--high-tx); }
+    .score.mid { background: var(--mid-bg); color: var(--mid-tx); }
+    .score.low { background: var(--low-bg); color: var(--low-tx); }
+    .job-main { flex: 1 1 auto; min-width: 0; }
+    .job-title { font-weight: 600; font-size: 15px; }
+    .job-meta { color: var(--muted); font-size: 13px; margin-top: 2px;
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .job-age { font-size: 12.5px; margin-top: 4px; display: flex; gap: 8px;
+      flex-wrap: wrap; align-items: center; }
+    .job-age .seen { color: var(--text); font-weight: 500; }
+    .job-age .posted { color: var(--muted); }
+    .dot { color: var(--border); }
+    .job-link { flex: 0 0 auto; font-size: 13px; white-space: nowrap; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; }
+    .row { display: flex; align-items: baseline; gap: 8px; padding: 7px 0;
+      border-bottom: 1px solid var(--border); font-size: 14px; }
+    .row:last-child { border-bottom: 0; }
+    .row .who { font-weight: 500; }
+    .row .sub { color: var(--muted); font-size: 13px; }
+    .row .right { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .empty { color: var(--muted); font-size: 14px; padding: 8px 0; font-style: italic; }
+
+    .runs { font-size: 13px; }
+    .runs .row { color: var(--muted); }
+    .runs .when { color: var(--text); }
+
+    footer { max-width: 960px; margin: 0 auto; padding: 4px 18px 40px;
+      color: var(--muted); font-size: 12.5px; }
+    footer .lock { color: var(--ok); }
+  </style>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,300 @@
+{
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000164074359",
+   "name": "Stage - Développeur/se java augmenté/e par l'IA - Energy & Telecom - Lyon",
+   "uuid": "644d9c5b-f84b-4831-b1b5-2f811eda42df",
+   "jobAdId": "312333e2-34ae-4242-bb55-4b3187475ccb",
+   "defaultJobAd": true,
+   "refNumber": "REF6548D",
+   "company": {
+    "identifier": "SopraSteria1",
+    "name": "Sopra Steria"
+   },
+   "releasedDate": "2026-11-27T16:52:09.820Z",
+   "location": {
+    "city": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "country": "fr",
+    "address": "Rue du Dauphiné 8",
+    "postalCode": "69003",
+    "remote": false,
+    "hybrid": true,
+    "hybridDescription": "2 jours par semaine de télétravail",
+    "latitude": "45.7498069",
+    "longitude": "4.86411",
+    "fullLocation": "Lyon, Auvergne-Rhône-Alpes, France"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {
+    "id": "5300879",
+    "label": "Engineering, Development, Applications"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "intern",
+    "label": "Intern"
+   },
+   "experienceLevel": {
+    "id": "internship",
+    "label": "Internship"
+   },
+   "customField": [
+    {
+     "fieldId": "632c5097a7443e41fb446e2d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Sopra Steria"
+    },
+    {
+     "fieldId": "632c5097a7443e41fb446e2e",
+     "fieldLabel": "Department",
+     "valueId": "5300879",
+     "valueLabel": "Engineering, Development, Applications"
+    },
+    {
+     "fieldId": "6419e10d65322a00cb96743b",
+     "fieldLabel": "Total Experience Expected",
+     "valueId": "7cda53f0-b023-4782-9306-5f26eb23e203",
+     "valueLabel": "0 to 2 years"
+    },
+    {
+     "fieldId": "6419e19b65322a00cb96743c",
+     "fieldLabel": "Type of Contract",
+     "valueId": "d370e0d4-2ead-4b3f-ac8f-ad7a58b48dc5",
+     "valueLabel": "Fixed-term"
+    },
+    {
+     "fieldId": "6419e14b825d686b7de49aa3",
+     "fieldLabel": "Nature of Contract",
+     "valueId": "STG015",
+     "valueLabel": "Training"
+    },
+    {
+     "fieldId": "6419e336713efd6bc56d1660",
+     "fieldLabel": "Business Sector",
+     "valueId": "e342ca4f-1091-4842-b52e-9f4167557293",
+     "valueLabel": "Energy"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "fr",
+     "valueLabel": "France"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings/744000164074359",
+   "language": {
+    "code": "fr",
+    "label": "French",
+    "labelNative": "français"
+   }
+  },
+  {
+   "id": "744000163993633",
+   "name": "Stage Chargé(e) de Recrutement - Ile-De-France",
+   "uuid": "e8d2d569-53d8-42ab-9762-171b5af216a1",
+   "jobAdId": "2bf50222-0ac5-480f-af29-c1957d033fd2",
+   "defaultJobAd": true,
+   "refNumber": "REF14792X",
+   "company": {
+    "identifier": "SopraSteria1",
+    "name": "Sopra Steria"
+   },
+   "releasedDate": "2026-11-27T09:21:14.648Z",
+   "location": {
+    "city": "Courbevoie",
+    "region": "IDF",
+    "country": "fr",
+    "address": "Rue Serpentines 1",
+    "postalCode": "92400",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "48.8953086",
+    "longitude": "2.2425223",
+    "fullLocation": "Courbevoie, IDF, France"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {
+    "id": "5300947",
+    "label": "Support Functions"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "intern",
+    "label": "Intern"
+   },
+   "experienceLevel": {
+    "id": "internship",
+    "label": "Internship"
+   },
+   "customField": [
+    {
+     "fieldId": "632c5097a7443e41fb446e2d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Sopra Steria"
+    },
+    {
+     "fieldId": "632c5097a7443e41fb446e2e",
+     "fieldLabel": "Department",
+     "valueId": "5300947",
+     "valueLabel": "Support Functions"
+    },
+    {
+     "fieldId": "6419e10d65322a00cb96743b",
+     "fieldLabel": "Total Experience Expected",
+     "valueId": "7cda53f0-b023-4782-9306-5f26eb23e203",
+     "valueLabel": "0 to 2 years"
+    },
+    {
+     "fieldId": "6419df21539d792bfd8faf03",
+     "fieldLabel": "Duration (in Months)",
+     "valueId": "8d8b54c9-f0aa-4c92-b770-ab68678f2bf0",
+     "valueLabel": "6"
+    },
+    {
+     "fieldId": "6419e19b65322a00cb96743c",
+     "fieldLabel": "Type of Contract",
+     "valueId": "d370e0d4-2ead-4b3f-ac8f-ad7a58b48dc5",
+     "valueLabel": "Fixed-term"
+    },
+    {
+     "fieldId": "6419e14b825d686b7de49aa3",
+     "fieldLabel": "Nature of Contract",
+     "valueId": "STG015",
+     "valueLabel": "Training"
+    },
+    {
+     "fieldId": "6419e336713efd6bc56d1660",
+     "fieldLabel": "Business Sector",
+     "valueId": "ab6b4c6b-5575-485f-9112-d488bf1da999",
+     "valueLabel": "Human Ressources Edition"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "fr",
+     "valueLabel": "France"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings/744000163993633",
+   "language": {
+    "code": "fr",
+    "label": "French",
+    "labelNative": "français"
+   }
+  },
+  {
+   "id": "744000164093359",
+   "name": "Data Engineer - Services Public - Rouen",
+   "uuid": "f8d221c6-b671-4623-b91e-1b23e4f260c4",
+   "jobAdId": "3ee36270-d632-4784-b9bd-d47424fd7c5b",
+   "defaultJobAd": true,
+   "refNumber": "REF17140Y",
+   "company": {
+    "identifier": "SopraSteria1",
+    "name": "Sopra Steria"
+   },
+   "releasedDate": "2026-11-27T21:20:43.831Z",
+   "location": {
+    "city": "Rouen",
+    "region": "Normandie",
+    "country": "fr",
+    "address": "Avenue de Bretagne 22",
+    "postalCode": "76100",
+    "remote": false,
+    "hybrid": true,
+    "latitude": "49.4341868",
+    "longitude": "1.085242",
+    "fullLocation": "Rouen, Normandie, France"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {
+    "id": "5300879",
+    "label": "Engineering, Development, Applications"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "not_applicable",
+    "label": "Not Applicable"
+   },
+   "customField": [
+    {
+     "fieldId": "632c5097a7443e41fb446e2d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Sopra Steria"
+    },
+    {
+     "fieldId": "632c5097a7443e41fb446e2e",
+     "fieldLabel": "Department",
+     "valueId": "5300879",
+     "valueLabel": "Engineering, Development, Applications"
+    },
+    {
+     "fieldId": "6419e10d65322a00cb96743b",
+     "fieldLabel": "Total Experience Expected",
+     "valueId": "1f7a7b31-66de-4145-be3f-865a27c12061",
+     "valueLabel": "3 to 5 years"
+    },
+    {
+     "fieldId": "6419e19b65322a00cb96743c",
+     "fieldLabel": "Type of Contract",
+     "valueId": "922921b7-f2cd-4ced-a6b0-3e918869beb7",
+     "valueLabel": "Permanent"
+    },
+    {
+     "fieldId": "6419e14b825d686b7de49aa3",
+     "fieldLabel": "Nature of Contract",
+     "valueId": "STANDA",
+     "valueLabel": "Standard"
+    },
+    {
+     "fieldId": "6419e336713efd6bc56d1660",
+     "fieldLabel": "Business Sector",
+     "valueId": "33016a71-099e-48ee-9edb-713f9a1435d3",
+     "valueLabel": "Public Services"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "fr",
+     "valueLabel": "France"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings/744000164093359",
+   "language": {
+    "code": "fr",
+    "label": "French",
+    "labelNative": "français"
+   }
+  }
+ ]
+}

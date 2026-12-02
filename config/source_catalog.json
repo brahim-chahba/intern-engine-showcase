@@ -1,0 +1,2169 @@
+{
+  "catalog_version": "2026-11-27",
+  "description": "Internship engine discovery seed catalog. Link existence or documentation verified where possible; automated collection is NOT necessarily authorized. Check each source license, robots.txt, terms and authentication before implementing adapters.",
+  "priority_legend": {
+    "0": "first wave",
+    "1": "high",
+    "2": "secondary",
+    "3": "niche"
+  },
+  "access_legend": {
+    "official_api": "documented API; license/attribution still required",
+    "public_ats": "public employer job-board interface; verify permitted reuse",
+    "rss": "published feed; observe conditions",
+    "partner_only": "formal agreement/partner conditions may apply",
+    "discovery_only": "human research / permitted page collection after review",
+    "manual_or_alerts": "not for unauthorized automated scraping"
+  },
+  "sources": [
+    {
+      "id": "adzuna-api",
+      "name": "Adzuna API",
+      "url": "https://developer.adzuna.com/",
+      "countries": [
+        "FR",
+        "NL",
+        "CH",
+        "BE",
+        "DE",
+        "AT",
+        "IT",
+        "ES",
+        "PL",
+        "GB"
+      ],
+      "category": "aggregator_api",
+      "priority": 0,
+      "access_method": "official_api",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "API key, request volume limits, attribution and reuse terms; not Morocco; country coverage subject to API account.",
+      "evidence_url": "https://developer.adzuna.com/"
+    },
+    {
+      "id": "jooble-rest-api",
+      "name": "Jooble REST API",
+      "url": "https://help.jooble.org/en/support/solutions/articles/60001448238-rest-api-documentation",
+      "countries": [
+        "MA",
+        "FR",
+        "NL",
+        "CH",
+        "BE",
+        "DE",
+        "AT",
+        "LU",
+        "IT",
+        "ES",
+        "PT",
+        "GB",
+        "IE",
+        "PL"
+      ],
+      "category": "aggregator_api",
+      "priority": 0,
+      "access_method": "official_api",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Separate country-domain API key required; check the countries currently served.",
+      "evidence_url": "https://help.jooble.org/en/support/solutions/articles/60001448238-rest-api-documentation"
+    },
+    {
+      "id": "himalayas-remote-jobs-api",
+      "name": "Himalayas Remote Jobs API",
+      "url": "https://himalayas.app/api",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "remote_api",
+      "priority": 1,
+      "access_method": "official_api",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Search/filter country or worldwide availability; not internship-only.",
+      "evidence_url": "https://himalayas.app/api"
+    },
+    {
+      "id": "remotive-remote-jobs-api",
+      "name": "Remotive Remote Jobs API",
+      "url": "https://remotive.com/remote-jobs/api",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "remote_api",
+      "priority": 2,
+      "access_method": "official_api",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Attribution/linkback and restrictions on use to collect signups; not primarily internships.",
+      "evidence_url": "https://remotive.com/remote-jobs/api"
+    },
+    {
+      "id": "remote-ok-api-rss",
+      "name": "Remote OK API/RSS",
+      "url": "https://remoteok.com/faq",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "remote_api",
+      "priority": 2,
+      "access_method": "official_api",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Public feed with attribution; intern roles uncommon.",
+      "evidence_url": "https://remoteok.com/faq"
+    },
+    {
+      "id": "we-work-remotely-rss",
+      "name": "We Work Remotely RSS",
+      "url": "https://weworkremotely.com/remote-jobs.rss",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "remote_feed",
+      "priority": 2,
+      "access_method": "rss",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Published public RSS; verify redistribution conditions.",
+      "evidence_url": "https://weworkremotely.com/remote-jobs.rss"
+    },
+    {
+      "id": "greenhouse-job-board-api",
+      "name": "Greenhouse Job Board API",
+      "url": "https://docs.greenhouse.io/job-board",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET boards-api.greenhouse.io/v1/boards/{board_token}/jobs; public boards only.",
+      "evidence_url": "https://docs.greenhouse.io/job-board"
+    },
+    {
+      "id": "lever-postings-api",
+      "name": "Lever Postings API",
+      "url": "https://github.com/Lever/postings-api",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET api.lever.co/v0/postings/{site}?mode=json; EU tenant variant.",
+      "evidence_url": "https://github.com/Lever/postings-api"
+    },
+    {
+      "id": "ashby-public-job-posting-api",
+      "name": "Ashby Public Job Posting API",
+      "url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET api.ashbyhq.com/posting-api/job-board/{slug}.",
+      "evidence_url": "https://developers.ashbyhq.com/docs/public-job-posting-api"
+    },
+    {
+      "id": "smartrecruiters-posting-api",
+      "name": "SmartRecruiters Posting API",
+      "url": "https://developers.smartrecruiters.com/docs/endpoints",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET api.smartrecruiters.com/v1/companies/{companyIdentifier}/postings; public listings only.",
+      "evidence_url": "https://developers.smartrecruiters.com/docs/endpoints"
+    },
+    {
+      "id": "recruitee-careers-site-api",
+      "name": "Recruitee Careers Site API",
+      "url": "https://docs.recruitee.com/reference/offers",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET {company}.recruitee.com/api/offers/; check company-specific access.",
+      "evidence_url": "https://docs.recruitee.com/reference/offers"
+    },
+    {
+      "id": "personio-xml-job-feed",
+      "name": "Personio XML Job Feed",
+      "url": "https://developer.personio.de/docs/retrieving-open-job-positions",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 0,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "GET {company}.jobs.personio.de/xml when employer enables XML feed.",
+      "evidence_url": "https://developer.personio.de/docs/retrieving-open-job-positions"
+    },
+    {
+      "id": "workable-published-jobs",
+      "name": "Workable published jobs",
+      "url": "https://help.workable.com/hc/en-us/articles/115012771647-Using-the-Workable-API-to-create-a-careers-page",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 1,
+      "access_method": "public_ats",
+      "automated_reuse_status": "documented_interface_check_licence",
+      "notes": "Public endpoint for published jobs; scope/check reuse.",
+      "evidence_url": "https://help.workable.com/hc/en-us/articles/115012771647-Using-the-Workable-API-to-create-a-careers-page"
+    },
+    {
+      "id": "teamtailor-job-board-api",
+      "name": "Teamtailor Job Board API",
+      "url": "https://partner.teamtailor.com/job_boards/",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 1,
+      "access_method": "partner_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Partner access or XML feed agreement; not universally open.",
+      "evidence_url": "https://partner.teamtailor.com/job_boards/"
+    },
+    {
+      "id": "workday-employer-career-sites",
+      "name": "Workday employer career sites",
+      "url": "https://www.workday.com/",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "employer_ats",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Public career pages; internal CXS endpoints are not an official open cross-company API.",
+      "evidence_url": "https://www.workday.com/"
+    },
+    {
+      "id": "google-jobposting-structured-data",
+      "name": "Google JobPosting structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "structured_data",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Parse JobPosting JSON-LD on permitted employer pages; no general Google Jobs search API.",
+      "evidence_url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting"
+    },
+    {
+      "id": "eures",
+      "name": "EURES",
+      "url": "https://eures.europa.eu/jobseekers_en",
+      "countries": [
+        "EU",
+        "CH",
+        "NO",
+        "IS",
+        "LI"
+      ],
+      "category": "public_job_board",
+      "priority": 1,
+      "access_method": "partner_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Daily vacancy platform; EU interoperability/API access is not an unrestricted public API.",
+      "evidence_url": "https://eures.europa.eu/jobseekers_en"
+    },
+    {
+      "id": "euraxess-jobs",
+      "name": "EURAXESS Jobs",
+      "url": "https://euraxess.ec.europa.eu/jobs/search",
+      "countries": [
+        "EU",
+        "GLOBAL"
+      ],
+      "category": "research_jobs",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Research positions, grants, hosts; verify offer is eligible for student internship.",
+      "evidence_url": "https://euraxess.ec.europa.eu/jobs/search"
+    },
+    {
+      "id": "iagora-internships",
+      "name": "iAgora Internships",
+      "url": "https://www.iagora.com/work/en/internships/",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "internship_aggregator",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Multi-country internship discovery; overlapping employer postings.",
+      "evidence_url": "https://www.iagora.com/work/en/internships/"
+    },
+    {
+      "id": "linkedin-jobs",
+      "name": "LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "discovery_portal",
+      "priority": 1,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped via jobspy guest search (user opt-in 2026-11-29; no login, no account), hourly on the PC.",
+      "evidence_url": "https://www.linkedin.com/jobs/",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed",
+      "url": "https://www.indeed.com/",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "discovery_portal",
+      "priority": 1,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped via jobspy (user opt-in 2026-11-29), hourly on the PC.",
+      "evidence_url": "https://www.indeed.com/",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "stagiairesma",
+      "name": "Stagiaires.ma",
+      "url": "https://www.stagiaires.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped (user opt-in 2026-11-29): schema.org JobPosting JSON-LD on /stage-emploi-maroc, every PC fast cycle.",
+      "evidence_url": "https://www.stagiaires.ma/",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "stagema",
+      "name": "Stage.ma",
+      "url": "https://stage.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped (user opt-in 2026-11-29) despite CGU §6: /offres-stage cards, every PC fast cycle.",
+      "evidence_url": "https://stage.ma/cgu-cgv",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "rekrute-stage-pfe",
+      "name": "ReKrute stage PFE",
+      "url": "https://www.rekrute.com/fr/emploi-stage-pfe",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped (user opt-in 2026-11-29) despite robots.txt: 4 searches, hourly on the PC.",
+      "evidence_url": "https://www.rekrute.com/robots.txt",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "dreamjob-stages",
+      "name": "Dreamjob stages",
+      "url": "https://www.dreamjob.ma/stage/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "rss",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "RSS feed https://www.dreamjob.ma/stage/feed/ (WordPress category feed, 30 latest stage/PFE posts). Page HTML blocks bots (403); the published feed is used, nothing else. Posts are employer campaigns: apply by email, form or link.",
+      "evidence_url": "https://www.dreamjob.ma/stage/feed/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "emploima",
+      "name": "Emploi.ma",
+      "url": "https://www.emploi.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: answers 403 to non-browser clients (anti-bot); not to be circumvented. Manual search / its email alerts. Not covered indirectly: Jooble MA's results come from other sites (joinrs, Workday, SmartRecruiters…), checked 2026-11-28.",
+      "evidence_url": "https://www.emploi.ma/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "anapec",
+      "name": "ANAPEC",
+      "url": "https://www.anapec.org/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: unreachable from automated clients (connection refused). Manual only.",
+      "evidence_url": "https://www.anapec.org/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "pfe-daba",
+      "name": "PFE Daba",
+      "url": "https://pfedaba.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Conditions (pfedaba.ma/conditions §4 Conduites interdites): 'Scraping — Extraction automatique de données'. Manual only.",
+      "evidence_url": "https://pfedaba.ma/conditions",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "jobo-morocco-internships",
+      "name": "Jobo Morocco internships",
+      "url": "https://jobo.ma/stage-maroc",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Conditions (jobo.ma/conditions §6): 'Il est interdit d'utiliser le service de manière automatisée'. Manual only.",
+      "evidence_url": "https://jobo.ma/conditions",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "jobsquarema",
+      "name": "Jobsquare.ma",
+      "url": "https://www.jobsquare.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "rss",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "RSS feed https://www.jobsquare.ma/rss/ advertised in the page <head> (10 latest offers, title ends with '| City').",
+      "evidence_url": "https://www.jobsquare.ma/rss/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "marocannonces",
+      "name": "MarocAnnonces",
+      "url": "https://www.marocannonces.com/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "robots.txt disallows the listing pages for generic agents. Manual only.",
+      "evidence_url": "https://www.marocannonces.com/robots.txt",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "emploi-publicma",
+      "name": "Emploi-public.ma",
+      "url": "https://www.emploi-public.ma/fr/",
+      "countries": [
+        "MA"
+      ],
+      "category": "country_portal",
+      "priority": 3,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: robots allows; no feed; public-sector competitions, low internship relevance (P3). Not integrated.",
+      "evidence_url": "https://www.emploi-public.ma/fr/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "capgemini-careers-morocco",
+      "name": "Capgemini Careers Morocco",
+      "url": "https://careers.capgemini.com/",
+      "countries": [
+        "MA"
+      ],
+      "category": "employer_or_research",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Direct PFE employer careers; recent Data & AI PFE examples.",
+      "evidence_url": "https://careers.capgemini.com/"
+    },
+    {
+      "id": "orange-morocco-recruitment",
+      "name": "Orange Morocco recruitment",
+      "url": "https://www.orange.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "employer_or_research",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Employer careers and recruitment campaigns.",
+      "evidence_url": "https://www.orange.ma/"
+    },
+    {
+      "id": "um6p",
+      "name": "UM6P",
+      "url": "https://www.um6p.ma/",
+      "countries": [
+        "MA"
+      ],
+      "category": "employer_or_research",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "University/research internships and labs; verify eligibility.",
+      "evidence_url": "https://www.um6p.ma/"
+    },
+    {
+      "id": "hellowork-data-ai-stages",
+      "name": "HelloWork data AI stages",
+      "url": "https://www.hellowork.com/fr-fr/stage/domaine_data-et-ia.html",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Scraped (user opt-in 2026-11-29) despite CGU: 4 'Stage' searches, hourly on the PC.",
+      "evidence_url": "https://www.hellowork.com/fr-fr/cgu.html",
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "id": "apec-stage-offers",
+      "name": "APEC stage offers",
+      "url": "https://www.apec.fr/candidat/recherche-emploi.html/emploi?tc=stage",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Answers 403 to automated clients (page and robots.txt); not to be bypassed. Manual / APEC alerts.",
+      "evidence_url": "https://www.apec.fr/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "welcome-to-the-jungle-stages",
+      "name": "Welcome to the Jungle stages",
+      "url": "https://www.welcometothejungle.com/fr/pages/offres-de-stage",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "No public job feed; api.welcometothejungle.com is the employer posting API; the Algolia search key used earlier now returns 403. Manual / WTTJ alerts.",
+      "evidence_url": "https://www.welcometothejungle.com/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "jobteaser",
+      "name": "JobTeaser",
+      "url": "https://www.jobteaser.com/fr",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "manual_or_alerts",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Offers require a student login (school account); no public feed or API. Manual.",
+      "evidence_url": "https://www.jobteaser.com/fr",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "stagefr",
+      "name": "Stage.fr",
+      "url": "https://www.stage.fr/jobs/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "rss",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "RSS feed https://www.stage.fr/feeds/rss.xml (redirect from /feed/; 30 latest offers, dc:creator = employer, description starts 'City · Company'). National board: few tech internships at a time.",
+      "evidence_url": "https://www.stage.fr/feeds/rss.xml",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "1jeune1solution",
+      "name": "1jeune1solution",
+      "url": "https://www.1jeune1solution.gouv.fr/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no documented public API for stage offers (/api/stages is the site's internal API, not used). Its stages partly come from HelloWork, JobTeaser, Stage.fr and France Travail: the engine deduplicates copies by company + title.",
+      "evidence_url": "https://www.1jeune1solution.gouv.fr/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "france-travail",
+      "name": "France Travail",
+      "url": "https://www.francetravail.fr/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "official_api",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Official API 'Offres d'emploi v2' on francetravail.io: needs an application registration (client id/secret, OAuth2 client_credentials). Pending the user's registration; returns 401 without a token.",
+      "evidence_url": "https://francetravail.io/data/api/offres-emploi",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "la-bonne-alternance",
+      "name": "La Bonne Alternance",
+      "url": "https://labonnealternance.apprentissage.beta.gouv.fr/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: official API exists (api.apprentissage.beta.gouv.fr, token) but it lists alternance/apprenticeship only, which a non-EU student cannot take (work-study contract + residency). Not integrated.",
+      "evidence_url": "https://api.apprentissage.beta.gouv.fr/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "meteojob",
+      "name": "Meteojob",
+      "url": "https://www.meteojob.com/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: rss.xml is the Meteojob blog, not job offers; no job feed/API. Manual.",
+      "evidence_url": "https://www.meteojob.com/rss.xml",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "optioncarriere-france",
+      "name": "Optioncarriere France",
+      "url": "https://www.optioncarriere.com/",
+      "countries": [
+        "FR"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "official_api",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Optioncarrière is Careerjet's French site. The legacy public API is closed; the v4 partner API needs a partner account (https://www.careerjet.com/partners/api). Pending the user's registration.",
+      "evidence_url": "https://www.careerjet.com/partners/api",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "thales-group-careers",
+      "name": "Thales Group Careers",
+      "url": "https://careers.thalesgroup.com/fr/fr",
+      "countries": [
+        "FR"
+      ],
+      "category": "employer_careers",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Direct employer; AI, cyber, RAG technical PFE.",
+      "evidence_url": "https://careers.thalesgroup.com/fr/fr"
+    },
+    {
+      "id": "capgemini-careers-france",
+      "name": "Capgemini Careers France",
+      "url": "https://careers.capgemini.com/",
+      "countries": [
+        "FR"
+      ],
+      "category": "employer_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Large employer; search stage.",
+      "evidence_url": "https://careers.capgemini.com/"
+    },
+    {
+      "id": "magnetme",
+      "name": "Magnet.me",
+      "url": "https://magnet.me/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no public job feed or API; robots allows. Manual / its alerts (student account).",
+      "evidence_url": "https://magnet.me/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "stageplaza",
+      "name": "Stageplaza",
+      "url": "https://stageplaza.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no public job feed or API. Manual / its alerts.",
+      "evidence_url": "https://stageplaza.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "integrand",
+      "name": "Integrand",
+      "url": "https://www.integrand.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: the only feed (/feed/) is the blog, not vacancies. Manual.",
+      "evidence_url": "https://www.integrand.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "stagemarkt",
+      "name": "Stagemarkt",
+      "url": "https://stagemarkt.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: unreachable from automated clients; mainly vocational (MBO). Not integrated.",
+      "evidence_url": "https://stagemarkt.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "werknl",
+      "name": "Werk.nl",
+      "url": "https://www.werk.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: only internal site APIs (/api/search/...), not a documented public API. Manual.",
+      "evidence_url": "https://www.werk.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "iamexpat-netherlands",
+      "name": "IamExpat Netherlands",
+      "url": "https://www.iamexpat.nl/career",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no RSS (the /rss path returns the HTML page) and no open-data API. Manual / its alerts.",
+      "evidence_url": "https://www.iamexpat.nl/career",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "nationale-vacaturebank",
+      "name": "Nationale Vacaturebank",
+      "url": "https://www.nationalevacaturebank.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no public job feed or API. Manual.",
+      "evidence_url": "https://www.nationalevacaturebank.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "youngcapital",
+      "name": "YoungCapital",
+      "url": "https://www.youngcapital.nl/",
+      "countries": [
+        "NL"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no public job feed or API. Manual.",
+      "evidence_url": "https://www.youngcapital.nl/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "bookingcom-careers",
+      "name": "Booking.com careers",
+      "url": "https://careers.booking.com/",
+      "countries": [
+        "NL"
+      ],
+      "category": "employer_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Direct tech employer, internships/early careers.",
+      "evidence_url": "https://careers.booking.com/"
+    },
+    {
+      "id": "asml-careers",
+      "name": "ASML careers",
+      "url": "https://www.asml.com/en/careers",
+      "countries": [
+        "NL"
+      ],
+      "category": "employer_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Technical company career board.",
+      "evidence_url": "https://www.asml.com/en/careers"
+    },
+    {
+      "id": "jobsch",
+      "name": "jobs.ch",
+      "url": "https://www.jobs.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Swiss national jobs portal.",
+      "evidence_url": "https://www.jobs.ch/"
+    },
+    {
+      "id": "jobupch",
+      "name": "jobup.ch",
+      "url": "https://www.jobup.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "French-speaking Swiss market.",
+      "evidence_url": "https://www.jobup.ch/"
+    },
+    {
+      "id": "myscience-swiss",
+      "name": "myScience Swiss",
+      "url": "https://www.myscience.ch/jobs/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Science, engineering and research.",
+      "evidence_url": "https://www.myscience.ch/jobs/"
+    },
+    {
+      "id": "academic-work-switzerland",
+      "name": "Academic Work Switzerland",
+      "url": "https://www.academicwork.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Junior STEM roles.",
+      "evidence_url": "https://www.academicwork.ch/"
+    },
+    {
+      "id": "talendo",
+      "name": "Talendo",
+      "url": "https://www.talendo.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Swiss students and graduates.",
+      "evidence_url": "https://www.talendo.ch/"
+    },
+    {
+      "id": "swissdevjobs",
+      "name": "SwissDevJobs",
+      "url": "https://www.swissdevjobs.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Software engineering, not internships only.",
+      "evidence_url": "https://www.swissdevjobs.ch/"
+    },
+    {
+      "id": "eth-zurich-jobs",
+      "name": "ETH Zurich Jobs",
+      "url": "https://jobs.ethz.ch/",
+      "countries": [
+        "CH"
+      ],
+      "category": "research_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "University and research.",
+      "evidence_url": "https://jobs.ethz.ch/"
+    },
+    {
+      "id": "epfl-career-jobs",
+      "name": "EPFL Career Jobs",
+      "url": "https://www.epflcareer.ch/en/jobs/",
+      "countries": [
+        "CH"
+      ],
+      "category": "research_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "EPFL career board, possible institutional access.",
+      "evidence_url": "https://www.epflcareer.ch/en/jobs/"
+    },
+    {
+      "id": "cern-careers",
+      "name": "CERN Careers",
+      "url": "https://careers.cern/jobs/",
+      "countries": [
+        "CH"
+      ],
+      "category": "research_careers",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Check exact programme nationality; NMS summer programme.",
+      "evidence_url": "https://careers.cern/jobs/"
+    },
+    {
+      "id": "studentbe-internships",
+      "name": "Student.be internships",
+      "url": "https://www.student.be/en/internships/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Dedicated Belgian student/internship listings.",
+      "evidence_url": "https://www.student.be/en/internships/"
+    },
+    {
+      "id": "studentjob-belgium",
+      "name": "StudentJob Belgium",
+      "url": "https://fr.studentjob.be/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Student roles and stages.",
+      "evidence_url": "https://fr.studentjob.be/"
+    },
+    {
+      "id": "actiris",
+      "name": "Actiris",
+      "url": "https://www.actiris.brussels/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Brussels public employment service.",
+      "evidence_url": "https://www.actiris.brussels/"
+    },
+    {
+      "id": "le-forem",
+      "name": "Le Forem",
+      "url": "https://www.leforem.be/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Wallonia public employment service.",
+      "evidence_url": "https://www.leforem.be/"
+    },
+    {
+      "id": "vdab",
+      "name": "VDAB",
+      "url": "https://www.vdab.be/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Flanders employment service.",
+      "evidence_url": "https://www.vdab.be/"
+    },
+    {
+      "id": "eurobrussels",
+      "name": "EuroBrussels",
+      "url": "https://www.eurobrussels.com/",
+      "countries": [
+        "BE"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "EU public affairs; limited technology roles.",
+      "evidence_url": "https://www.eurobrussels.com/"
+    },
+    {
+      "id": "moovijob",
+      "name": "Moovijob",
+      "url": "https://en.moovijob.com/",
+      "countries": [
+        "LU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Luxembourg stages and corporate roles.",
+      "evidence_url": "https://en.moovijob.com/"
+    },
+    {
+      "id": "jobslu",
+      "name": "jobs.lu",
+      "url": "https://www.jobs.lu/",
+      "countries": [
+        "LU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General Luxembourg job board.",
+      "evidence_url": "https://www.jobs.lu/"
+    },
+    {
+      "id": "studentlu",
+      "name": "Student.lu",
+      "url": "https://www.student.lu/",
+      "countries": [
+        "LU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Student and internship opportunities.",
+      "evidence_url": "https://www.student.lu/"
+    },
+    {
+      "id": "adem",
+      "name": "ADEM",
+      "url": "https://adem.public.lu/en/",
+      "countries": [
+        "LU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Luxembourg public employment service; jobboard access may require registration.",
+      "evidence_url": "https://adem.public.lu/en/"
+    },
+    {
+      "id": "stagelu",
+      "name": "stage.lu",
+      "url": "https://stage.lu/",
+      "countries": [
+        "LU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Dedicated Luxembourg internships.",
+      "evidence_url": "https://stage.lu/"
+    },
+    {
+      "id": "bundesagentur-jobsuche",
+      "name": "Bundesagentur Jobsuche",
+      "url": "https://www.arbeitsagentur.de/jobsuche/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "German public job portal.",
+      "evidence_url": "https://www.arbeitsagentur.de/jobsuche/"
+    },
+    {
+      "id": "praktikuminfo",
+      "name": "praktikum.info",
+      "url": "https://www.praktikum.info/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Dedicated internship portal.",
+      "evidence_url": "https://www.praktikum.info/"
+    },
+    {
+      "id": "meinpraktikum",
+      "name": "MeinPraktikum",
+      "url": "https://www.meinpraktikum.de/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 0,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Dedicated internship portal.",
+      "evidence_url": "https://www.meinpraktikum.de/"
+    },
+    {
+      "id": "absolventa",
+      "name": "Absolventa",
+      "url": "https://www.absolventa.de/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internships, students and graduates.",
+      "evidence_url": "https://www.absolventa.de/"
+    },
+    {
+      "id": "stepstone-germany",
+      "name": "StepStone Germany",
+      "url": "https://www.stepstone.de/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General job board with Praktikum filter.",
+      "evidence_url": "https://www.stepstone.de/"
+    },
+    {
+      "id": "berufsstart",
+      "name": "Berufsstart",
+      "url": "https://www.berufsstart.de/",
+      "countries": [
+        "DE"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Student and graduate roles.",
+      "evidence_url": "https://www.berufsstart.de/"
+    },
+    {
+      "id": "infojobs-spain",
+      "name": "InfoJobs Spain",
+      "url": "https://www.infojobs.net/",
+      "countries": [
+        "ES"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General job board; practicas/becas queries.",
+      "evidence_url": "https://www.infojobs.net/"
+    },
+    {
+      "id": "primerempleo",
+      "name": "PrimerEmpleo",
+      "url": "https://www.primerempleo.com/",
+      "countries": [
+        "ES"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internships and first jobs.",
+      "evidence_url": "https://www.primerempleo.com/"
+    },
+    {
+      "id": "studentjob-spain",
+      "name": "StudentJob Spain",
+      "url": "https://www.studentjob.es/",
+      "countries": [
+        "ES"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Student jobs and internships.",
+      "evidence_url": "https://www.studentjob.es/"
+    },
+    {
+      "id": "sepe-spain",
+      "name": "SEPE Spain",
+      "url": "https://www.sepe.es/",
+      "countries": [
+        "ES"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Government services and internship programs.",
+      "evidence_url": "https://www.sepe.es/"
+    },
+    {
+      "id": "almalaurea",
+      "name": "AlmaLaurea",
+      "url": "https://www.almalaurea.it/",
+      "countries": [
+        "IT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "University-linked internship channel.",
+      "evidence_url": "https://www.almalaurea.it/"
+    },
+    {
+      "id": "stage4eu",
+      "name": "Stage4EU",
+      "url": "https://stage4eu.it/",
+      "countries": [
+        "IT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internship listings and guide by INAPP.",
+      "evidence_url": "https://stage4eu.it/"
+    },
+    {
+      "id": "infojobs-italy",
+      "name": "InfoJobs Italy",
+      "url": "https://www.infojobs.it/",
+      "countries": [
+        "IT"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General internships and jobs.",
+      "evidence_url": "https://www.infojobs.it/"
+    },
+    {
+      "id": "iefp-online",
+      "name": "IEFP online",
+      "url": "https://iefponline.iefp.pt/IEFP/",
+      "countries": [
+        "PT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Portuguese public employment portal and stage programmes.",
+      "evidence_url": "https://iefponline.iefp.pt/IEFP/"
+    },
+    {
+      "id": "estagiarpt",
+      "name": "Estagiar.pt",
+      "url": "https://estagiar.pt/",
+      "countries": [
+        "PT"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internship programme listings.",
+      "evidence_url": "https://estagiar.pt/"
+    },
+    {
+      "id": "net-empregos-portugal",
+      "name": "Net-Empregos Portugal",
+      "url": "https://www.net-empregos.com/",
+      "countries": [
+        "PT"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General Portuguese job portal.",
+      "evidence_url": "https://www.net-empregos.com/"
+    },
+    {
+      "id": "targetjobs",
+      "name": "TARGETjobs",
+      "url": "https://targetjobs.co.uk/",
+      "countries": [
+        "GB"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Graduate and internship openings.",
+      "evidence_url": "https://targetjobs.co.uk/"
+    },
+    {
+      "id": "ratemyplacement",
+      "name": "RateMyPlacement",
+      "url": "https://www.ratemyplacement.co.uk/",
+      "countries": [
+        "GB"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Placements and internships.",
+      "evidence_url": "https://www.ratemyplacement.co.uk/"
+    },
+    {
+      "id": "bright-network",
+      "name": "Bright Network",
+      "url": "https://www.brightnetwork.co.uk/",
+      "countries": [
+        "GB"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Graduate and student roles.",
+      "evidence_url": "https://www.brightnetwork.co.uk/"
+    },
+    {
+      "id": "prospects-uk",
+      "name": "Prospects UK",
+      "url": "https://www.prospects.ac.uk/",
+      "countries": [
+        "GB"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Careers and internships.",
+      "evidence_url": "https://www.prospects.ac.uk/"
+    },
+    {
+      "id": "gradireland-internships",
+      "name": "gradireland internships",
+      "url": "https://gradireland.com/internships",
+      "countries": [
+        "IE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Ireland internships.",
+      "evidence_url": "https://gradireland.com/internships"
+    },
+    {
+      "id": "irishjobs",
+      "name": "IrishJobs",
+      "url": "https://www.irishjobs.ie/",
+      "countries": [
+        "IE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General Irish jobs board.",
+      "evidence_url": "https://www.irishjobs.ie/"
+    },
+    {
+      "id": "jobsireland",
+      "name": "JobsIreland",
+      "url": "https://jobsireland.ie/",
+      "countries": [
+        "IE"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Public jobs site.",
+      "evidence_url": "https://jobsireland.ie/"
+    },
+    {
+      "id": "jobindex-denmark",
+      "name": "Jobindex Denmark",
+      "url": "https://www.jobindex.dk/",
+      "countries": [
+        "DK"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General jobs and praktik.",
+      "evidence_url": "https://www.jobindex.dk/"
+    },
+    {
+      "id": "studerendeonline",
+      "name": "StuderendeOnline",
+      "url": "https://studerendeonline.dk/",
+      "countries": [
+        "DK"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Students and internships.",
+      "evidence_url": "https://studerendeonline.dk/"
+    },
+    {
+      "id": "job-market-finland",
+      "name": "Job Market Finland",
+      "url": "https://tyomarkkinatori.fi/en",
+      "countries": [
+        "FI"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Official Finnish job market.",
+      "evidence_url": "https://tyomarkkinatori.fi/en"
+    },
+    {
+      "id": "duunitori",
+      "name": "Duunitori",
+      "url": "https://duunitori.fi/",
+      "countries": [
+        "FI"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General roles and internships.",
+      "evidence_url": "https://duunitori.fi/"
+    },
+    {
+      "id": "work-in-finland",
+      "name": "Work in Finland",
+      "url": "https://www.workinfinland.com/en/open-jobs/",
+      "countries": [
+        "FI"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "English-language job board including internship roles.",
+      "evidence_url": "https://www.workinfinland.com/en/open-jobs/"
+    },
+    {
+      "id": "arbeidsplassen",
+      "name": "Arbeidsplassen",
+      "url": "https://arbeidsplassen.nav.no/",
+      "countries": [
+        "NO"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Norwegian public vacancies.",
+      "evidence_url": "https://arbeidsplassen.nav.no/"
+    },
+    {
+      "id": "finnno-jobs",
+      "name": "Finn.no Jobs",
+      "url": "https://www.finn.no/job/",
+      "countries": [
+        "NO"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Norwegian jobs.",
+      "evidence_url": "https://www.finn.no/job/"
+    },
+    {
+      "id": "jobbnorge",
+      "name": "Jobbnorge",
+      "url": "https://www.jobbnorge.no/",
+      "countries": [
+        "NO"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Academic and public employment.",
+      "evidence_url": "https://www.jobbnorge.no/"
+    },
+    {
+      "id": "arbetsförmedlingen-platsbanken",
+      "name": "Arbetsförmedlingen Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/",
+      "countries": [
+        "SE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Swedish public employment portal.",
+      "evidence_url": "https://arbetsformedlingen.se/platsbanken/"
+    },
+    {
+      "id": "academic-work-sweden",
+      "name": "Academic Work Sweden",
+      "url": "https://www.academicwork.se/",
+      "countries": [
+        "SE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Junior tech and science jobs.",
+      "evidence_url": "https://www.academicwork.se/"
+    },
+    {
+      "id": "pracujpl",
+      "name": "Pracuj.pl",
+      "url": "https://www.pracuj.pl/",
+      "countries": [
+        "PL"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Polish job portal; praktyki and staż.",
+      "evidence_url": "https://www.pracuj.pl/"
+    },
+    {
+      "id": "rocketjobs-poland",
+      "name": "RocketJobs Poland",
+      "url": "https://rocketjobs.pl/",
+      "countries": [
+        "PL"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Junior technical and business positions.",
+      "evidence_url": "https://rocketjobs.pl/"
+    },
+    {
+      "id": "erasmusintern",
+      "name": "ErasmusIntern",
+      "url": "https://erasmusintern.org/traineeships",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Student internships; funding and eligibility need verification.",
+      "evidence_url": "https://erasmusintern.org/traineeships"
+    },
+    {
+      "id": "iaeste",
+      "name": "IAESTE",
+      "url": "https://iaeste.org/students",
+      "countries": [
+        "GLOBAL"
+      ],
+      "category": "internship_program",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Technical and scientific internships; national membership and routes matter.",
+      "evidence_url": "https://iaeste.org/students"
+    },
+    {
+      "id": "eurodesk-opportunity-finder",
+      "name": "Eurodesk Opportunity Finder",
+      "url": "https://programmes.eurodesk.eu/en",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Curated internship opportunities and schemes.",
+      "evidence_url": "https://programmes.eurodesk.eu/en"
+    },
+    {
+      "id": "european-youth-portal",
+      "name": "European Youth Portal",
+      "url": "https://youth.europa.eu/go-abroad/traineeships",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "National and international trainee programmes.",
+      "evidence_url": "https://youth.europa.eu/go-abroad/traineeships"
+    },
+    {
+      "id": "ec-blue-book-traineeships",
+      "name": "EC Blue Book Traineeships",
+      "url": "https://traineeships.ec.europa.eu/",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Primarily graduate programme with non-EU nationality restrictions.",
+      "evidence_url": "https://traineeships.ec.europa.eu/"
+    },
+    {
+      "id": "schuman-traineeships",
+      "name": "Schuman Traineeships",
+      "url": "https://www.europarl.europa.eu/at-your-service/en/work-with-us/traineeships",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Graduate programme with non-EU nationality restrictions.",
+      "evidence_url": "https://www.europarl.europa.eu/at-your-service/en/work-with-us/traineeships"
+    },
+    {
+      "id": "the-hub-nordic-startup-jobs",
+      "name": "The Hub Nordic Startup Jobs",
+      "url": "https://thehub.io/",
+      "countries": [
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "NL"
+      ],
+      "category": "startup_jobs",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Reviewed: no public jobs API (api.thehub.io/api/jobs 404). Manual / its alerts.",
+      "evidence_url": "https://thehub.io/",
+      "reviewed_on": "2026-11-28"
+    },
+    {
+      "id": "eurocontrol-traineeships",
+      "name": "EUROCONTROL Traineeships",
+      "url": "https://www.eurocontrol.int/traineeships",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Nationality eligibility based on ECAC/EUROCONTROL member states.",
+      "evidence_url": "https://www.eurocontrol.int/traineeships"
+    },
+    {
+      "id": "esa-student-internships",
+      "name": "ESA Student Internships",
+      "url": "https://www.esa.int/About_Us/Careers_at_ESA/Student_Internships2",
+      "countries": [
+        "EU"
+      ],
+      "category": "internship_program",
+      "priority": 3,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Nationality restrictions can exclude Morocco; verify before recommending.",
+      "evidence_url": "https://www.esa.int/About_Us/Careers_at_ESA/Student_Internships2"
+    },
+    {
+      "id": "ams-austria",
+      "name": "AMS Austria",
+      "url": "https://www.ams.at/",
+      "countries": [
+        "AT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Austrian public job portal; Praktikum",
+      "evidence_url": "https://eures.europa.eu/living-and-working/labour-market-information/labour-market-information-austria_en"
+    },
+    {
+      "id": "karriere-at",
+      "name": "karriere.at",
+      "url": "https://www.karriere.at/",
+      "countries": [
+        "AT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Job portal and internship filter",
+      "evidence_url": "https://www.oesterreich.gv.at/en/themen/arbeit_beruf_und_pension/jobsuche/jobboersen_und_stellenangebote/Seite.2880120"
+    },
+    {
+      "id": "absolventen-at",
+      "name": "Absolventen.at",
+      "url": "https://www.absolventen.at/",
+      "countries": [
+        "AT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Students and recent graduates",
+      "evidence_url": "https://eures.europa.eu/living-and-working/labour-market-information/labour-market-information-austria_en"
+    },
+    {
+      "id": "jobs-cz",
+      "name": "Jobs.cz",
+      "url": "https://www.jobs.cz/",
+      "countries": [
+        "CZ"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Czech general job portal; stáž",
+      "evidence_url": "https://www.jobs.cz/"
+    },
+    {
+      "id": "startupjobs-czechia",
+      "name": "StartupJobs Czechia",
+      "url": "https://www.startupjobs.cz/",
+      "countries": [
+        "CZ"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Czech technology and startups",
+      "evidence_url": "https://www.startupjobs.cz/"
+    },
+    {
+      "id": "ejobs-romania",
+      "name": "eJobs Romania",
+      "url": "https://www.ejobs.ro/",
+      "countries": [
+        "RO"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Romania job portal",
+      "evidence_url": "https://adamachipractica.ro/site-uri-de-recrutare-populare-in-regiunea-ta/"
+    },
+    {
+      "id": "hipo-romania",
+      "name": "Hipo Romania",
+      "url": "https://www.hipo.ro/",
+      "countries": [
+        "RO"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Early career / interns",
+      "evidence_url": "https://adamachipractica.ro/site-uri-de-recrutare-populare-in-regiunea-ta/"
+    },
+    {
+      "id": "bestjobs-romania",
+      "name": "BestJobs Romania",
+      "url": "https://www.bestjobs.eu/",
+      "countries": [
+        "RO"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Romanian general job portal",
+      "evidence_url": "https://adamachipractica.ro/site-uri-de-recrutare-populare-in-regiunea-ta/"
+    },
+    {
+      "id": "profession-hungary",
+      "name": "Profession Hungary",
+      "url": "https://www.profession.hu/",
+      "countries": [
+        "HU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Jobs, internships",
+      "evidence_url": "https://www.imt.bme.hu/info/jobs/"
+    },
+    {
+      "id": "zyntern",
+      "name": "Zyntern",
+      "url": "https://www.zyntern.com/",
+      "countries": [
+        "HU"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Hungarian student internships",
+      "evidence_url": "https://www.imt.bme.hu/info/jobs/"
+    },
+    {
+      "id": "prax-estonia-internships",
+      "name": "Prax Estonia Internships",
+      "url": "https://www.prax.ee/en/",
+      "countries": [
+        "EE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internship-specific portal",
+      "evidence_url": "https://prax.ee/en/"
+    },
+    {
+      "id": "cv-keskus-internship",
+      "name": "CV Keskus internship",
+      "url": "https://www.cvkeskus.ee/praktikapakkumised",
+      "countries": [
+        "EE"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Internship category on portal",
+      "evidence_url": "https://www.cvkeskus.ee/praktikapakkumised"
+    },
+    {
+      "id": "cv-ee",
+      "name": "CV.ee",
+      "url": "https://www.cv.ee/",
+      "countries": [
+        "EE"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General Estonian jobs",
+      "evidence_url": "https://praktika24.ee/en/kus-otsida/"
+    },
+    {
+      "id": "cvbankas",
+      "name": "CVbankas",
+      "url": "https://www.cvbankas.lt/",
+      "countries": [
+        "LT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Lithuania jobs and internship",
+      "evidence_url": "https://ihvilnius.lt/where-to-look-for-a-job"
+    },
+    {
+      "id": "cvonline-lithuania",
+      "name": "CVOnline Lithuania",
+      "url": "https://www.cvonline.lt/en/",
+      "countries": [
+        "LT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Lithuania jobs, English pages",
+      "evidence_url": "https://ihvilnius.lt/where-to-look-for-a-job"
+    },
+    {
+      "id": "work-in-lithuania",
+      "name": "Work in Lithuania",
+      "url": "https://workinlithuania.com/",
+      "countries": [
+        "LT"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "International recruitment",
+      "evidence_url": "https://www.renkuosilietuva.lt/lt/create-pdf/50"
+    },
+    {
+      "id": "prakse-lv-internships",
+      "name": "Prakse.lv Internships",
+      "url": "https://www.prakse.lv/en/vacancies",
+      "countries": [
+        "LV"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Latvian internship-focused",
+      "evidence_url": "https://www.prakse.lv/en/vacancies"
+    },
+    {
+      "id": "cv-lv",
+      "name": "CV.lv",
+      "url": "https://www.cv.lv/",
+      "countries": [
+        "LV"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "General jobs Latvia",
+      "evidence_url": "https://bsa.edu.lv/index.php/en/studies/work-and-internships/832-prakse-lv-your-opportunities.html"
+    },
+    {
+      "id": "mojposao",
+      "name": "MojPosao",
+      "url": "https://www.moj-posao.net/",
+      "countries": [
+        "HR"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Croatia jobs",
+      "evidence_url": "https://www.findinternship.ai/internships/croatia"
+    },
+    {
+      "id": "studentski-hr",
+      "name": "Studentski.hr",
+      "url": "https://studentski.hr/",
+      "countries": [
+        "HR"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Croatia student opportunities",
+      "evidence_url": "https://www.findinternship.ai/internships/croatia"
+    },
+    {
+      "id": "employment-service-of-slovenia",
+      "name": "Employment Service of Slovenia",
+      "url": "https://www.ess.gov.si/en/jobseekers",
+      "countries": [
+        "SI"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Official employment service",
+      "evidence_url": "https://eures.europa.eu/living-and-working/labour-market-information/labour-market-information-slovenia_en"
+    },
+    {
+      "id": "mojedelo-slovenia",
+      "name": "MojeDelo Slovenia",
+      "url": "https://www.mojedelo.com/",
+      "countries": [
+        "SI"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Slovenian general job portal",
+      "evidence_url": "https://eures.europa.eu/living-and-working/labour-market-information/labour-market-information-slovenia_en"
+    },
+    {
+      "id": "profesia-slovakia",
+      "name": "Profesia Slovakia",
+      "url": "https://www.profesia.sk/",
+      "countries": [
+        "SK"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Slovakia general job portal",
+      "evidence_url": "https://www.profesia.sk/"
+    },
+    {
+      "id": "kariera-greece",
+      "name": "Kariera Greece",
+      "url": "https://www.kariera.gr/",
+      "countries": [
+        "GR"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Greece careers and internships",
+      "evidence_url": "https://www.kariera.gr/"
+    },
+    {
+      "id": "jobs-bg",
+      "name": "Jobs.bg",
+      "url": "https://www.jobs.bg/",
+      "countries": [
+        "BG"
+      ],
+      "category": "country_portal",
+      "priority": 1,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Bulgaria jobs and internships",
+      "evidence_url": "https://www.jobs.bg/"
+    },
+    {
+      "id": "ergodotisi-cyprus",
+      "name": "Ergodotisi Cyprus",
+      "url": "https://www.ergodotisi.com/",
+      "countries": [
+        "CY"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Cyprus jobs and internships",
+      "evidence_url": "https://www.ergodotisi.com/"
+    },
+    {
+      "id": "jobsplus-malta",
+      "name": "Jobsplus Malta",
+      "url": "https://jobsplus.gov.mt/",
+      "countries": [
+        "MT"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Malta public jobs and training",
+      "evidence_url": "https://jobsplus.gov.mt/"
+    },
+    {
+      "id": "alfred-iceland",
+      "name": "Alfred Iceland",
+      "url": "https://www.alfred.is/",
+      "countries": [
+        "IS"
+      ],
+      "category": "country_portal",
+      "priority": 2,
+      "access_method": "discovery_only",
+      "automated_reuse_status": "review_terms_before_automation",
+      "notes": "Iceland general career site",
+      "evidence_url": "https://www.alfred.is/"
+    }
+  ]
+}

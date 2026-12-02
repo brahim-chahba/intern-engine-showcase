@@ -1,0 +1,32 @@
+# EXAMPLE candidate evidence — a fictional person. The real file lives only in the private
+# repository. Every claim used for CV tailoring must trace to an entry like these
+# (no fabrication). See the field notes in README.md.
+
+profile:
+  name: Alex Example
+  headline: "AI / Backend Engineering Student"
+  degree: "Engineering degree — Computer Science (Example University, 2022–2027)"
+  location: "Remote"
+  email: alex@example.com
+  github: "https://github.com/example"
+  languages:
+    - { name: English, level: fluent }
+    - { name: French, level: fluent }
+
+target: "Final-year AI / backend internship, remote or on-site"
+
+skills:
+  programming: ["Python", "SQL", "Java"]
+  ml: ["PyTorch", "scikit-learn", "Hugging Face Transformers"]
+  backend: ["FastAPI", "PostgreSQL", "Docker"]
+
+evidence:
+  - id: rag_assistant
+    title: "Example RAG assistant"
+    provenance: example
+    summary: >-
+      Retrieval-augmented question answering over a document corpus with FAISS and a
+      fine-tuned small language model, served through FastAPI.
+    metrics: ["Illustrative entry — replace with your own confirmed results"]
+    stack: ["Python", "FAISS", "FastAPI"]
+    tags: ["ai_ml", "llm", "rag"]

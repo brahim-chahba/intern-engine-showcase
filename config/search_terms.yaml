@@ -1,0 +1,41 @@
+# Targeted role keywords (EN + FR). Kept narrow on purpose — signal over volume.
+# Each term is searched across config.geographies.cities (+ remote).
+
+ai_ml:
+  - "AI Engineer"
+  - "Machine Learning Engineer"
+  - "ML Engineer intern"
+  - "MLOps Engineer"
+  - "LLM Engineer"
+  - "Data Scientist intern"
+  - "Computer Vision intern"
+  - "Ingénieur IA stage"
+  - "stage Machine Learning"
+  - "stage Data Science"
+
+backend:
+  - "Backend Engineer intern"
+  - "Java Developer intern"
+  - "Spring Boot Developer"
+  - "Software Engineer intern"
+  - "Python Backend Developer"
+  - "API Developer intern"
+  - "stage développeur backend"
+  - "stage Java Spring"
+  - "stage développeur logiciel"
+
+software_general:
+  - "Software Engineering intern"
+  - "Full Stack Developer intern"
+  - "PFE software"
+  - "PFE informatique"
+  - "PFA développement"
+  - "stage PFE ingénieur logiciel"
+
+# Words that mark an internship/end-of-study project (drive the intern/PFE boost)
+intern_markers: ["intern", "internship", "stage", "stagiaire", "PFE", "PFA", "fin d'études",
+                 "praktikum", "afstudeerstage", "meewerkstage", "HBO stage", "WO stage",
+                 "graduation internship", "thesis internship", "trainee", "graduate"]
+
+# Stack keywords that drive the target_stack boost
+target_stack: ["Spring Boot", "Java", "Python", "FastAPI", "Machine Learning", "ML", "LLM", "PyTorch", "TensorFlow", "Docker", "REST", "microservices"]

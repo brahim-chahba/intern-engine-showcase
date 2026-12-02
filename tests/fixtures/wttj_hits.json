@@ -1,0 +1,29 @@
+[
+ {
+  "name": "Backend Engineer Intern",
+  "slug": "backend-engineer-intern_paris",
+  "organization": {"name": "Acme SaaS", "slug": "acme-saas"},
+  "offices": [{"city": "Paris", "country": "France"}],
+  "published_at": "2026-06-01T08:00:00Z",
+  "remote": "fulltime",
+  "profile": "Join our backend team working with Python and PostgreSQL."
+ },
+ {
+  "name": "Stage Data Science",
+  "slug": "stage-data-science_casablanca",
+  "organization": {"name": "Maroc Data", "slug": "maroc-data"},
+  "offices": [{"city": "Casablanca", "country": "Morocco"}],
+  "published_at": "2026-06-05T10:30:00Z",
+  "remote": "no",
+  "profile": "Stage PFE en machine learning."
+ },
+ {
+  "name": "Broken hit without org",
+  "slug": "broken-hit",
+  "organization": {},
+  "offices": [],
+  "published_at": null,
+  "remote": null,
+  "profile": null
+ }
+]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship Engine architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf9f6;--paper-2:#fff;--ink:#1a1c23;--muted:#6b6f7a;--soft:#9aa0ad;--rule:#dfe1e6;--accent:#2a6fdb;--accent-tint:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,Arial,sans-serif}.page{padding:28px 20px 40px}.eyebrow{margin:0 0 4px;color:var(--muted);font:11px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase}h1{margin:0 0 20px;font:36px "Instrument Serif",Georgia,serif}.diagram-wrap{overflow-x:auto}svg{display:block;min-width:960px}.zone{fill:rgba(26,28,35,.02);stroke:var(--rule)}.zone-label{fill:var(--soft);font:10px "Geist Mono",monospace;letter-spacing:.12em}.flow{fill:none;stroke:var(--muted);stroke-width:1.5;marker-end:url(#architecture-arrow)}.flow-accent{stroke:var(--accent);marker-end:url(#architecture-arrow-accent)}.flow-optional{stroke-dasharray:5 4}.node rect{fill:var(--paper-2);stroke:var(--rule);stroke-width:1}.node.focal rect{fill:var(--accent-tint);stroke:var(--accent);stroke-width:1.5}.tag{fill:var(--soft);font:9px "Geist Mono",monospace;letter-spacing:.08em}.name{fill:var(--ink);font:600 14px Geist,Arial,sans-serif}.detail{fill:var(--muted);font:10px "Geist Mono",monospace}.label-mask{fill:var(--paper)}.label{fill:var(--muted);font:9px "Geist Mono",monospace;text-anchor:middle}.legend{fill:var(--muted);font:11px Geist,Arial,sans-serif}
+</style>
+</head>
+<body>
+<main class="page">
+<p class="eyebrow">Architecture</p>
+<h1>From listing to useful alert</h1>
+<div class="diagram-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">Internship Engine architecture</title>
+<desc id="architecture-desc">Configurable workers collect listings, normalize and store them, rank new opportunities, and deliver each shortlisted alert once.</desc>
+<defs>
+<marker id="architecture-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b6f7a"/></marker>
+<marker id="architecture-arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2a6fdb"/></marker>
+</defs>
+
+<rect class="zone" x="20" y="20" width="200" height="300" rx="8"/>
+<rect class="zone" x="240" y="20" width="480" height="300" rx="8"/>
+<rect class="zone" x="740" y="20" width="200" height="300" rx="8"/>
+<text class="zone-label" x="40" y="44">INPUTS</text>
+<text class="zone-label" x="260" y="44">PIPELINE</text>
+<text class="zone-label" x="760" y="44">DELIVERY</text>
+
+<!-- Connections are drawn before nodes. -->
+<path class="flow flow-accent" d="M200 176H280"/>
+<path class="flow flow-accent" d="M420 176H460"/>
+<path class="flow flow-accent" d="M600 176H640"/>
+<path class="flow flow-accent" d="M720 176H760"/>
+<path class="flow flow-optional" d="M110 264V292H340V216"/>
+<path class="flow flow-optional" d="M110 116V88H340V136"/>
+
+<rect class="label-mask" x="218" y="164" width="44" height="16" rx="2"/><text class="label" x="240" y="175">COLLECT</text>
+<rect class="label-mask" x="422" y="164" width="36" height="16" rx="2"/><text class="label" x="440" y="175">STORE</text>
+<rect class="label-mask" x="602" y="164" width="36" height="16" rx="2"/><text class="label" x="620" y="175">SCORE</text>
+<rect class="label-mask" x="704" y="164" width="52" height="16" rx="2"/><text class="label" x="730" y="175">SHORTLIST</text>
+
+<g class="node" transform="translate(40 136)"><rect width="160" height="80" rx="6"/><text class="tag" x="16" y="20">SOURCES</text><text class="name" x="16" y="44">Source adapters</text><text class="detail" x="16" y="62">ATS · API · feed · web</text></g>
+<g class="node" transform="translate(40 76)"><rect width="140" height="40" rx="6"/><text class="name" x="14" y="25">Scheduled worker</text></g>
+<g class="node" transform="translate(40 264)"><rect width="140" height="40" rx="6"/><text class="name" x="14" y="25">Local worker</text></g>
+<g class="node" transform="translate(280 136)"><rect width="140" height="80" rx="6"/><text class="tag" x="16" y="20">DISCOVERY</text><text class="name" x="16" y="44">Normalize</text><text class="detail" x="16" y="62">validate · deduplicate</text></g>
+<g class="node focal" transform="translate(460 136)"><rect width="140" height="80" rx="6"/><text class="tag" x="16" y="20">WAREHOUSE</text><text class="name" x="16" y="44">PostgreSQL</text><text class="detail" x="16" y="62">durable source of truth</text></g>
+<g class="node" transform="translate(640 136)"><rect width="80" height="80" rx="6"/><text class="tag" x="12" y="20">RANK</text><text class="name" x="12" y="44">Match</text><text class="detail" x="12" y="62">rules + ML</text></g>
+<g class="node" transform="translate(760 136)"><rect width="160" height="80" rx="6"/><text class="tag" x="16" y="20">OUTPUT</text><text class="name" x="16" y="44">Notify once</text><text class="detail" x="16" y="62">atomic claim · retry</text></g>
+
+<g transform="translate(20 348)"><line x1="0" y1="0" x2="28" y2="0" stroke="#2a6fdb" stroke-width="2"/><text class="legend" x="38" y="4">listing flow</text><line x1="150" y1="0" x2="178" y2="0" stroke="#6b6f7a" stroke-width="1.5" stroke-dasharray="5 4"/><text class="legend" x="188" y="4">worker orchestration</text><rect x="360" y="-8" width="18" height="14" rx="3" fill="#e8f0fa" stroke="#2a6fdb"/><text class="legend" x="388" y="4">shared durable state</text></g>
+</svg>
+</div>
+</main>
+</body>
+</html>

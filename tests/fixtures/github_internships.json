@@ -1,0 +1,57 @@
+[
+  {
+    "source": "Simplify",
+    "company_name": "Acme AI",
+    "id": "a1",
+    "title": "AI Research Intern",
+    "active": true,
+    "is_visible": true,
+    "date_posted": 1761602839,
+    "url": "https://example.test/jobs/a1",
+    "locations": ["New York, NY", "Remote in USA"]
+  },
+  {
+    "source": "Simplify",
+    "company_name": "BetaCo",
+    "id": "b2",
+    "title": "Backend Software Engineer Intern",
+    "active": true,
+    "is_visible": true,
+    "date_posted": 1761866107,
+    "url": "https://example.test/jobs/b2",
+    "locations": ["Austin, TX"]
+  },
+  {
+    "source": "Simplify",
+    "company_name": "GammaCorp",
+    "id": "c3",
+    "title": "Marketing Intern",
+    "active": true,
+    "is_visible": true,
+    "date_posted": 1761866107,
+    "url": "https://example.test/jobs/c3",
+    "locations": ["Boston, MA"]
+  },
+  {
+    "source": "Simplify",
+    "company_name": "DeltaInc",
+    "id": "d4",
+    "title": "Data Engineer Intern",
+    "active": false,
+    "is_visible": true,
+    "date_posted": 1761866107,
+    "url": "https://example.test/jobs/d4",
+    "locations": ["Remote"]
+  },
+  {
+    "source": "Simplify",
+    "company_name": "EpsilonAI",
+    "id": "e5",
+    "title": "Machine Learning Intern",
+    "active": true,
+    "is_visible": false,
+    "date_posted": 1761866107,
+    "url": "https://example.test/jobs/e5",
+    "locations": ["Seattle, WA"]
+  }
+]

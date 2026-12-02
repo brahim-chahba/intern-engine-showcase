@@ -1,0 +1,131 @@
+# Priority accounts — SEED LIST, NOT A GATE.
+#
+# IMPORTANT (design intent): the engine must NOT be limited to this list.
+# This file gives a scoring boost to companies you most want. It does not limit
+# discovery: postings from any company can enter the warehouse and rank normally.
+#
+# Source of the entries below: StartupBlink "Top Startups in Morocco"
+# https://www.startupblink.com/top-startups/morocco  (fetched 2026-06-09)
+# Only the publicly-ranked top tier is listed here; the rest load dynamically
+# and are picked up by the discovery layer, not hand-copied.
+#
+# priority is set by FIT FOR AI/BACKEND/SOFTWARE INTERNSHIPS, not by SB rank.
+# Fields marked `verify: true` are unconfirmed context and must not be presented as fact.
+
+companies:
+  # --- High fit: software / backend / data product companies ---
+  - name: "Freterium"
+    domain: "freterium.com"
+    sb_profile: "https://www.startupblink.com/startup/freterium"
+    why: "Collaborative cloud SaaS for logistics — backend/microservices, real-time data. Strong Java/Python fit."
+    priority: high
+    known_stack: ["SaaS", "cloud", "backend", "real-time"]
+
+  - name: "Nuelink"
+    domain: "nuelink.com"
+    sb_profile: "https://www.startupblink.com/startup/nuelink"
+    why: "Social-media scheduling & automation SaaS — API-heavy backend, integrations, automation."
+    priority: high
+    known_stack: ["SaaS", "automation", "APIs", "backend"]
+
+  - name: "inyad"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/inyad"
+    why: "Mobile apps helping SMBs sell/run/grow — product engineering, mobile + backend."
+    priority: high
+    known_stack: ["mobile", "backend", "fintech-adjacent"]
+
+  - name: "Cathedis"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/cathedis"
+    why: "E-commerce delivery/logistics platform — routing, tracking, backend systems."
+    priority: high
+    known_stack: ["logistics", "e-commerce", "backend"]
+
+  - name: "Agenz"
+    domain: "agenz.ma"
+    sb_profile: "https://www.startupblink.com/startup/agenz"
+    why: "Real-time real-estate market data & automated valuation — data/ML angle (AVM models)."
+    priority: high
+    known_stack: ["data", "ML", "real-time", "valuation"]
+
+  # --- Medium fit: software products, less obvious AI/backend need ---
+  - name: "KoolSkools"
+    domain: "koolskools.com"
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/koolskools"
+    why: "EdTech online-learning platform — web/backend, content delivery, live courses."
+    priority: medium
+    known_stack: ["edtech", "web", "backend"]
+
+  - name: "Yakeey"
+    domain: "yakeey.com"
+    sb_profile: "https://www.startupblink.com/startup/yakeey"
+    why: "Real-estate transactional marketplace built on data & tech — platform/backend roles."
+    priority: medium
+    known_stack: ["marketplace", "data", "platform"]
+
+  - name: "Guichet"
+    domain: "guichet.com"
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/guichet"
+    why: "Online ticketing/events platform — high-traffic backend (SB description unreliable; verify)."
+    priority: medium
+    known_stack: ["ticketing", "backend", "payments"]
+
+  - name: "Justyol"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/justyol"
+    why: "Fashion e-commerce marketplace (Turkey↔MENA) — commerce backend, catalog/search."
+    priority: medium
+    known_stack: ["e-commerce", "marketplace", "backend"]
+
+  - name: "FGM Technologies"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/fgm-technologies"
+    why: "Digital agency (Morocco) — broad software/web work; good for a first internship."
+    priority: medium
+    known_stack: ["web", "software services"]
+
+  # --- Lower fit for AI/backend, kept for completeness (likely skip) ---
+  - name: "Wafr"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/wafr"
+    why: "Fintech (savings) — possible backend roles (SB description unreliable; verify)."
+    priority: low
+    known_stack: ["fintech"]
+
+  - name: "PocketDoc"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/pocketdoc"
+    why: "Health-tech (SB description unreliable; verify product before outreach)."
+    priority: low
+    known_stack: ["healthtech"]
+
+  - name: "Omniup"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/omniup"
+    why: "WiFi/ads monetization — limited AI/backend intern fit."
+    priority: low
+    known_stack: ["adtech"]
+
+  - name: "ONOMO Hotels"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/onomo-hotels"
+    why: "Hospitality — not a software target. Listed for completeness only."
+    priority: low
+
+  - name: "Atlantic Microfinance for Africa"
+    domain: null
+    verify: true
+    sb_profile: "https://www.startupblink.com/startup/atlantic-microfinance-for-africa"
+    why: "Microfinance (Banque Populaire group) — possible IT roles, low startup-fit."
+    priority: low

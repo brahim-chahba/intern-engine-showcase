@@ -1,0 +1,48 @@
+# Employer job boards polled through their ATS's documented public interface
+# (access "public_ats" in config/source_catalog.json). Each board was checked live on
+# 2026-11-28 with the engine's own adapters and had tech internships in a target country
+# (MA/FR/NL/CH/EU/remote-Europe). SmartRecruiters answers 200 with an empty list for any
+# name, so an empty SmartRecruiters board says nothing about whether the slug exists.
+# Add employers freely: the slug is the company's id in that ATS's public API, e.g.
+#   greenhouse  boards-api.greenhouse.io/v1/boards/<slug>/jobs
+#   lever       api.lever.co/v0/postings/<slug>
+#   ashby       api.ashbyhq.com/posting-api/job-board/<slug>
+#   smartrecruiters  api.smartrecruiters.com/v1/companies/<slug>/postings
+#   recruitee   <slug>.recruitee.com/api/offers/
+#   personio    <slug>.jobs.personio.de/xml  (only if the employer enabled the XML feed)
+
+greenhouse:
+  - { slug: mirakl, name: Mirakl }
+  - { slug: datadog, name: Datadog }
+  - { slug: dataiku, name: Dataiku }
+  - { slug: celonis, name: Celonis }
+  - { slug: databricks, name: Databricks }
+  - { slug: helsing, name: Helsing }
+
+lever:
+  - { slug: malt, name: Malt }
+  - { slug: contentsquare, name: Contentsquare }
+  - { slug: kpler, name: Kpler }
+  - { slug: theodo, name: Theodo }
+  - { slug: ekimetrics, name: Ekimetrics }
+
+ashby:
+  - { slug: alan, name: Alan }
+  - { slug: qonto, name: Qonto }
+  - { slug: pennylane, name: Pennylane }
+  - { slug: dust, name: Dust }
+  - { slug: hcompany, name: H Company }
+  - { slug: doctolib, name: Doctolib }
+  - { slug: backmarket, name: Back Market }
+
+smartrecruiters:
+  - { slug: SopraSteria1, name: Sopra Steria }
+  - { slug: Ubisoft2, name: Ubisoft }
+  - { slug: Devoteam, name: Devoteam }
+  - { slug: Alten, name: Alten }
+
+recruitee:
+  - { slug: bunq, name: bunq }
+  - { slug: hiflow, name: Hiflow }
+
+personio: []   # adapter ready; no target employer with a public XML feed found yet

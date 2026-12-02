@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block body %}
+<header>
+  <div class="head-row">
+    <h1>Internship Engine</h1>
+    <span class="date">{{ today }}</span>
+    <span class="spacer"></span>
+    {% if last_run %}
+      {% if last_run.status == 'success' %}<span class="chip ok">last run ok</span>
+      {% elif last_run.status == 'failed' %}<span class="chip err">last run failed</span>
+      {% else %}<span class="chip warn">last run {{ last_run.status }}</span>{% endif %}
+    {% endif %}
+    <a href="/" class="chip accent" title="Reload">refresh</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="sec-head">
+      <h2>Today's shortlist</h2>
+      <span class="count">top {{ shortlist_size }} · score ≥ {{ min_score }}</span>
+      <span class="spacer"></span>
+      <span class="sort-toggle">
+        <a href="/?sort=newest" class="{{ 'on' if sort == 'newest' }}">Newest</a>
+        <a href="/?sort=fit" class="{{ 'on' if sort == 'fit' }}">Best fit</a>
+      </span>
+    </div>
+    <div class="hint">
+      {% if sort == 'newest' %}Ranked by recency — act fast on the freshest.{% else %}Ranked by fit.{% endif %}
+      {% if fresh_count %}<strong style="color:var(--high-tx)">{{ fresh_count }} just in</strong> (seen &lt; {{ fresh_minutes }}m ago).{% endif %}
+      “Seen” = when the engine discovered it (minute-accurate); “posted” is the board's date (day-level).
+    </div>
+    <div class="cards">
+      {% for j in shortlist %}
+      <div class="job">
+        <div class="score {{ j.band }}">{{ '%.0f'|format(j.score) }}<small>SCORE</small></div>
+        <div class="job-main">
+          <div class="job-title">{{ j.title }}</div>
+          <div class="job-meta">
+            <span>{{ j.company }}</span>
+            <span class="dot">•</span>
+            <span>{{ j.where }}</span>
+            {% if j.category %}<span class="dot">•</span><span>{{ j.category }}</span>{% endif %}
+            {% if j.status == 'shortlisted' %}<span class="chip accent">shortlisted</span>{% endif %}
+          </div>
+          <div class="job-age">
+            {% if j.fresh %}<span class="chip fresh">just in</span>{% endif %}
+            <span class="seen">seen {{ j.seen_age }}</span>
+            {% if j.posted_age and j.posted_age != '—' %}<span class="posted">· posted {{ j.posted_age }}</span>{% endif %}
+          </div>
+        </div>
+        {% if j.url %}<a class="job-link" href="{{ j.url }}" target="_blank" rel="noopener">view ↗</a>{% endif %}
+      </div>
+      {% else %}
+      <div class="empty">No jobs cleared the score threshold yet. Run a scrape + rank.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="sec-head"><h2>Suggested referrers</h2><span class="count">{{ referrers|length }}</span></div>
+      {% for r in referrers %}
+      <div class="row">
+        <span class="who">{{ r.name }}{% if r.is_alumni %} <span class="chip accent">alumni</span>{% endif %}</span>
+        <span class="sub">{{ r.company }}</span>
+        <span class="right">{% if r.score is not none %}{{ '%.1f'|format(r.score) }}{% endif %}</span>
+      </div>
+      {% if r.ask %}<div class="row" style="border:0;padding-top:0"><span class="sub">{{ r.ask }}</span></div>{% endif %}
+      {% else %}
+      <div class="empty">Load your LinkedIn connections to see who can refer you.</div>
+      {% endfor %}
+    </section>
+
+    <section class="panel">
+      <div class="sec-head"><h2>Active applications</h2><span class="count">{{ applications|length }}</span></div>
+      {% for a in applications %}
+      <div class="row">
+        <span class="who">{{ a.title }}</span>
+        <span class="sub">{{ a.company }}</span>
+        <span class="right">{{ a.status }} · {{ a.next_action }}</span>
+      </div>
+      {% else %}
+      <div class="empty">No active applications yet.</div>
+      {% endfor %}
+    </section>
+
+    <section class="panel runs">
+      <div class="sec-head"><h2>Pipeline health</h2><span class="count">recent runs</span></div>
+      {% for run in runs %}
+      <div class="row">
+        <span class="when">{{ run.started }}</span>
+        <span class="sub">{{ run.jobs_scraped }} scraped · {{ run.jobs_new }} new</span>
+        <span class="right">
+          {% if run.status == 'success' %}<span class="chip ok">ok</span>
+          {% elif run.status == 'failed' %}<span class="chip err">failed</span>
+          {% else %}<span class="chip warn">{{ run.status }}</span>{% endif %}
+        </span>
+      </div>
+      {% else %}
+      <div class="empty">No runs recorded yet.</div>
+      {% endfor %}
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span class="lock">●</span> Read-only dashboard — job alerts go only to you.
+</footer>
+{% endblock %}

@@ -1,0 +1,104 @@
+# Cloud poller: discover -> rank new jobs -> alert, on GitHub's free public-repo runners.
+#
+# Opt-in: runs only when the repository variable POLL_ENABLED is "true" (forks and fresh
+# clones do nothing). Needs secrets DATABASE_URL, DISCORD_WEBHOOK_URL and CV_VARIANTS_B64.
+# The same Neon database is shared with the always-on Docker poller; jobs are claimed with
+# FOR UPDATE SKIP LOCKED, so two pollers never send the same alert.
+#
+# Sources: employer ATS boards (config/employers.yaml) every 5 min; aggregator APIs every
+# 2 h when keys exist. Cost control: a fast run fingerprints what the boards list and stops
+# without waking the database if nothing changed since the previous run (the fingerprint is
+# carried between runs with actions/cache). Logs are quiet (QUIET=1, LOG_LEVEL=WARNING):
+# they are public.
+
+name: poll
+
+on:
+  schedule:
+    # GitHub runs schedules best-effort and starves new repos (2 runs in 13 h observed on
+    # 2026-11-28); cron-job.org calling workflow_dispatch every 5 min is the reliable trigger
+    # (docs/DEPLOY.md §2d). Off-peak minutes help a little.
+    - cron: "2-59/5 * * * *" # fast tier: employer ATS boards
+    - cron: "17 */2 * * *"   # full tier: + Adzuna / Jooble (when keys are set)
+  workflow_dispatch:
+    inputs:
+      tier:
+        type: choice
+        options: [fast, full]
+        default: fast
+  repository_dispatch:
+    types: [poll]            # optional punctual trigger, e.g. from cron-job.org
+
+concurrency:
+  group: poll
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  poll:
+    if: vars.POLL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+      JOOBLE_API_KEY_MA: ${{ secrets.JOOBLE_API_KEY_MA }}
+      JOOBLE_API_KEY_FR: ${{ secrets.JOOBLE_API_KEY_FR }}
+      DB_SCHEMA: internship
+      IE_HOME: ${{ github.workspace }}   # config/, cv/, sql/ live in the checkout (non-editable install)
+      STATE_DIR: .poll-state
+      QUIET: "1"
+      LOG_LEVEL: WARNING
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore change fingerprint from the previous run
+        uses: actions/cache/restore@v4
+        with:
+          path: .poll-state
+          key: poll-state-${{ github.run_id }}
+          restore-keys: poll-state-
+
+      - name: Pick tier
+        id: gate
+        shell: bash
+        run: |
+          tier="${{ inputs.tier || github.event.client_payload.tier || 'fast' }}"
+          [ "${{ github.event.schedule }}" = "17 */2 * * *" ] && tier=full
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install (core dependencies only)
+        run: pip install .
+
+      - name: Load private CV variants from secret
+        shell: bash
+        env:
+          CV_VARIANTS_B64: ${{ secrets.CV_VARIANTS_B64 }}
+        run: |
+          if [ -n "$CV_VARIANTS_B64" ]; then
+            find cv/variants -name '*.md' ! -name README.md -delete
+            echo "$CV_VARIANTS_B64" | base64 -d | tar -xz -C cv/variants
+            echo "Loaded $(ls cv/variants | grep -vc README) CV variant file(s)."
+          else
+            echo "::warning::CV_VARIANTS_B64 is not set; ranking uses the public example CV."
+          fi
+
+      - name: Poll once
+        run: bash scripts/poll.sh "${{ steps.gate.outputs.tier }}"
+
+      - name: Save change fingerprint for the next run
+        if: always() && hashFiles('.poll-state/fingerprint') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .poll-state
+          key: poll-state-${{ github.run_id }}

@@ -1,0 +1,15 @@
+.venv/
+.git/
+data/
+**/__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+tests/
+migrations/
+offermaxing/
+*.md
+!README.md
+.env
+!cv/**/*.md

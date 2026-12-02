@@ -1,0 +1,86 @@
+# Global settings — validated by src/internship_engine/config.py (pydantic-settings)
+
+geographies:
+  cities: ["Morocco", "Casablanca", "Rabat", "Tanger", "Marrakech"]
+  include_remote: true
+  remote_keywords: ["remote", "télétravail", "à distance", "hybrid"]
+  # Surface these countries first (alerts and the openings report), in this order.
+  priority_countries: ["MA", "FR", "NL"]
+
+matching:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  shortlist_size: 15
+  weights:
+    cosine: 1.0          # base semantic similarity weight
+  boosts:                # added to the 0–100 score (then clamped)
+    is_intern_or_pfe: 12 # title/desc mentions intern/stage/PFE/PFA
+    target_stack: 10     # mentions Spring Boot / Java / Python / ML / LLM
+    is_remote: 6
+    recent_7d: 8         # posted within last 7 days
+    target_company: 15   # company in target_companies.yaml
+    country:             # priority countries score higher (Morocco > France > Netherlands)
+      MA: 15
+      FR: 8
+      NL: 6
+  min_score_to_surface: 55
+
+discovery:
+  results_wanted_per_term: 30
+  hours_old: 720         # fallback window when sources block/return 0
+  # Only sources whose access the source registry (config/source_catalog.json) allows for
+  # automation: employer ATS boards (config/employers.yaml) and keyed aggregator APIs.
+  # LinkedIn, Indeed, Glassdoor, WTTJ and ReKrute are manual search destinations / alerts
+  # (their terms or robots.txt disallow automated collection); the registry blocks them.
+  # User decision 2026-11-29: run the portal scrapers too (scripts/poll.sh, PC poller only).
+  allow_scrapers: true
+  sources: ["greenhouse", "lever", "ashby", "smartrecruiters", "recruitee", "personio",
+            "adzuna", "jooble", "dreamjob", "jobsquare", "stagefr"]
+  # Search Morocco + remote US + remote worldwide. Each region fails soft on its own.
+  regions:
+    - { location: "Morocco",       country_indeed: "morocco", is_remote: false }
+    - { location: "France",        country_indeed: "france",  is_remote: false }
+    - { location: "Netherlands",   country_indeed: "netherlands", is_remote: false }
+    - { location: "United States", country_indeed: "usa",     is_remote: true  }
+    - { location: "Worldwide",     country_indeed: "usa",     is_remote: true  }
+  # Skip postings located in India (per request: world remote EXCEPT India).
+  exclude_location_keywords:
+    ["india", "bengaluru", "bangalore", "hyderabad", "pune", "new delhi", "delhi",
+     "mumbai", "chennai", "noida", "gurgaon", "gurugram", "kolkata", "ahmedabad"]
+
+paths:
+  cv_base: "data/cv/CV_Brahim.tex"      # local LaTeX base for `tailor` (fallback if no .tex variant)
+  cv_variants_dir: "cv/variants"        # committed; one CV per position, used by ranking
+  connections_csv: "data/connections/Connections.csv"
+  exports_dir: "data/exports"
+
+# Aggregator APIs — off until keys are set in .env (ADZUNA_APP_ID/ADZUNA_APP_KEY,
+# JOOBLE_API_KEY). Small free quotas: they run only in the `full` poll tier.
+aggregators:
+  adzuna:                      # developer.adzuna.com — no Morocco coverage
+    category: it-jobs
+    max_days_old: 14
+    queries:
+      fr: "stage stagiaire"
+      # Dutch terms: stage, afstudeerstage, meewerkstage, HBO/WO stage, AI / graduation / thesis internship
+      nl: "stage internship afstudeerstage meewerkstage graduation thesis"
+      ch: "praktikum stage internship"
+  jooble:
+    # One key per country site (.env: JOOBLE_API_KEY_MA, JOOBLE_API_KEY_FR); each key works
+    # only on its own host. Morocco first: it is the only source with Moroccan PFE postings.
+    queries:
+      - { host: ma.jooble.org, keywords: "stage pfe informatique", location: "Maroc" }
+      - { host: ma.jooble.org, keywords: "stage intelligence artificielle", location: "Maroc" }
+      - { host: ma.jooble.org, keywords: "stage data", location: "Maroc" }
+      - { host: ma.jooble.org, keywords: "stage développeur", location: "Maroc" }
+      - { host: fr.jooble.org, keywords: "stage ingénieur data", location: "France" }
+      - { host: fr.jooble.org, keywords: "stage développeur logiciel", location: "France" }
+      - { host: fr.jooble.org, keywords: "stage intelligence artificielle", location: "France" }
+
+# Published RSS feeds (registry access "rss"; reviews in config/source_catalog.json).
+# Moroccan portals whose terms forbid automation (Stage.ma, PFE Daba, Jobo.ma) or whose
+# robots.txt does (ReKrute, MarocAnnonces) are manual only. Stagiaires.ma: ask for a feed.
+rss_feeds:
+  - { name: dreamjob, url: "https://www.dreamjob.ma/stage/feed/", country: "Maroc", campaign: true }
+  - { name: jobsquare, url: "https://www.jobsquare.ma/rss/", country: "Maroc" }
+  # France: Stage.fr publishes its new offers as RSS ("City · Company" in the description).
+  - { name: stagefr, url: "https://www.stage.fr/feeds/rss.xml", country: "France", city_from: description }

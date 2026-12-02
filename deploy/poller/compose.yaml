@@ -1,0 +1,42 @@
+# Always-on internship alert poller for Docker Desktop (runs while the PC is on).
+#
+#   cd deploy/poller
+#   docker compose up -d --build        # start (rebuild after code changes)
+#   docker compose logs -f poller       # watch cycles
+#   docker compose down                 # stop
+#
+# Reads secrets from the repo's .env. src/, scripts/, sql/, config/ and cv/ are mounted
+# read-only from the checkout: after `git pull`, just `docker compose restart poller`.
+# Rebuild (`up -d --build`) only when pyproject.toml dependencies change.
+name: internship-poller
+
+services:
+  poller:
+    build:
+      context: ../..
+      dockerfile: deploy/poller/Dockerfile
+    container_name: internship-poller
+    restart: unless-stopped
+    env_file: ../../.env
+    environment:
+      DB_SCHEMA: internship
+      POLL_SECONDS: "300"   # fast tier: employer ATS boards (DB untouched when unchanged)
+      POLL_LOG: /state/poller.log  # visible on the host in offer-matching/.poll-state-pc/
+      SKIP_BASELINE: "1"
+      POLL_SCRAPERS: "1"  # portal scrapers run from this PC only (see scripts/poll.sh)    # this Neon database is already baselined; set 0 for a brand-new DB
+      FULL_SECONDS: "3600"  # full tier: + Adzuna/Jooble (quotas shared with the cloud poller)
+    volumes:
+      # State, heartbeat and log on the host so the poller can be checked without Docker.
+      - ../../.poll-state-pc:/state
+      # Code AND config from the checkout: a config change can never meet older code.
+      - ../../src:/app/src:ro
+      - ../../scripts:/app/scripts:ro
+      - ../../sql:/app/sql:ro
+      - ../../config:/app/config:ro
+      - ../../cv:/app/cv:ro
+    mem_limit: 1g   # first start scores the whole old backlog once
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
